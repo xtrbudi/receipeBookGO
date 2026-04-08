@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Recipe</title>
+    <link rel="stylesheet" href="/static/add.css">
+</head>
+<body>
+    <div class="container">
+        <h1>➕ Add New Recipe</h1>
+        <form action="/add-recipe" method="post">
+            <div class="form-group">
+                <label for="title">Recipe Title</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="prep_time">Prep Time (min)</label>
+                    <input type="number" id="prep_time" name="prep_time" required>
+                </div>
+                <div class="form-group">
+                    <label for="cook_time">Cook Time (min)</label>
+                    <input type="number" id="cook_time" name="cook_time" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="ingredients">Ingredients (format: name | quantity, one per line)</label>
+                <textarea id="ingredients" name="ingredients" placeholder="Flour | 2 cups&#10;Sugar | 1 cup&#10;Eggs | 3 pcs" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="steps">Steps (one step per line)</label>
+                <textarea id="steps" name="steps" rows="8" placeholder="Preheat oven to 350°F&#10;Mix dry ingredients&#10;Add wet ingredients" required></textarea>
+            </div>
+            <div class="btn-group">
+                <a href="/" class="btn-back">Cancel</a>
+                <button type="submit">Save Recipe</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

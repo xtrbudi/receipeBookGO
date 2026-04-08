@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Cook Book</title>
+    <link rel="stylesheet" href="/static/list.css">
+</head>
+<body>
+    <div class="container">
+        <h1>👨‍🍳 Recipe Cook Book</h1>
+        <a href="/add" class="btn">+ Add New Recipe</a>
+        {{if .}}
+        <table class="recipe-table">
+            <thead>
+                <tr>
+                    <th>Recipe</th>
+                    <th>Prep Time</th>
+                    <th>Cook Time</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {{range .}}
+                <tr>
+                    <td class="recipe-title">{{.Title}}</td>
+                    <td>{{.PrepTime}} min</td>
+                    <td>{{.CookTime}} min</td>
+                    <td><a href="/recipe/{{.ID}}" class="btn-detail">View Details</a></td>
+                </tr>
+            {{end}}
+            </tbody>
+        </table>
+        {{else}}
+        <div class="empty-state">
+            <p>No recipes yet. Add your first one!</p>
+        </div>
+        {{end}}
+    </div>
+</body>
+</html>

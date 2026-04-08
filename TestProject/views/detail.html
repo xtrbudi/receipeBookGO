@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{.Title}} - Recipe Details</title>
+    <link rel="stylesheet" href="/static/detai.css">
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="btn-back">← Back to List</a>
+        <h1>{{.Title}}</h1>
+        <div class="recipe-meta">
+            <span class="meta-item">⏱️ Prep Time: {{.PrepTime}} min</span>
+            <span class="meta-item">🔥 Cook Time: {{.CookTime}} min</span>
+            <span class="meta-item">⏰ Total: {{add .PrepTime .CookTime}} min</span>
+        </div>
+        
+        <div class="section">
+            <h2>🥘 Ingredients</h2>
+            <ul class="ingredient-list">
+            {{range .Ingredients}}
+                <li><strong>{{.Name}}</strong> - {{.Quantity}}</li>
+            {{end}}
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>📝 Instructions</h2>
+            <ol class="steps-list">
+            {{range .Steps}}
+                <li>{{.Description}}</li>
+            {{end}}
+            </ol>
+        </div>
+    </div>
+</body>
+</html>
